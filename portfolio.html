@@ -96,7 +96,9 @@
         <li><strong>Transparency pass and multi-layering</strong> (<a href="https://github.com/GTNewHorizons/Angelica/pull/2374">#2374</a>, in review): layered and see-through CTM textures.</li>
       </ul>
       <p><a href="https://github.com/Kremnari/Angelica-rPack-Showcase">Angelica-rPack-Showcase</a> is a small resource pack that shows these features in game.</p>
-      <!-- TODO screenshot or clip:
+      <!-- TODO screenshot or clip (see page-finishing-notes.md, Angelica): one in-game shot from GTNH with
+           Angelica-rPack-Showcase loaded, HUD hidden (F1), showing stone against lava (abutting) and the mossy
+           stone overlay transitions side by side. Optional: a short muted clip of breaking a CTM block (#2052).
       <figure>
         <img src="screenshots/portfolio/angelica-ctm.png" alt="Connected textures in GTNH using the Angelica CTM features" loading="lazy">
         <figcaption>CTM transitions and abutting blocks in game.</figcaption>
@@ -114,7 +116,9 @@
         <li>Fixed the right eye sampling the left eye's depth textures.</li>
       </ul>
       <p>I develop and test it on a VITURE Luma Ultra with GTNH 2.9.2 on Linux. Next up is an anchored big-screen mode for 6DoF glasses, where the game sits on a virtual screen fixed in the room.</p>
-      <!-- TODO demo clip:
+      <!-- TODO demo clip (see page-finishing-notes.md, StereoCraft): SBS_FULL frame or 10-20 s clip from
+           GTNH 2.9.2 with a shaderpack, HUD hidden. The repo's docs/screenshot.png shows Minecraft 1.21.11,
+           so it does not match this card.
       <figure>
         <video src="screenshots/portfolio/stereocraft-demo.mp4" controls muted playsinline preload="metadata"></video>
         <figcaption>SBS_FULL with a shaderpack on GTNH 2.9.2.</figcaption>
@@ -131,7 +135,8 @@
         <li>CTM authoring that builds connected-texture tiles and <code>.properties</code> files, including the Angelica features above.</li>
         <li>Runs entirely in the browser (Aurelia 2, Tailwind, JSZip, the File System Access API), with no server and all project state saved inside the output pack.</li>
       </ul>
-      <!-- TODO screenshot:
+      <!-- TODO screenshot (see page-finishing-notes.md, Resource Pack Aggregator): the icon selector with
+           several packs loaded, cropped to the app so no tab bar or folder paths show.
       <figure>
         <img src="screenshots/portfolio/rpack-aggregator.png" alt="The icon selector with several resource packs loaded" loading="lazy">
         <figcaption>Picking a texture source per icon.</figcaption>
@@ -140,11 +145,33 @@
     </article>
   </section>
 
+  <section id="in-progress">
+    <h2>In progress</h2>
+
+    <article id="igorjs">
+      <h3>IgorJS: a game engine split at its seams</h3>
+      <p class="meta">Design stage. Architecture is written down; no public code yet.</p>
+      <p>IgorJS is a game logic engine built to run inside a Web Worker, aimed first at incremental and low-graphics games like my own <a href="https://github.com/Kremnari/InfiniteCivilization">Infinite Civilization</a>. It's one of three pieces that only talk to each other through narrow contracts: CephlaCommJS turns player intent into complete events, IgorJS runs the simulation, and ChameleonJS renders what changed.</p>
+      <p>The ideas it's built on:</p>
+      <ul>
+        <li><strong>Compose, then run.</strong> Mechanics, object pools and event contracts are declared up front. Calling <code>.compose()</code> validates and freezes them, and from then on the engine runs privately behind a small utility interface.</li>
+        <li><strong>Mutator, Query, Event.</strong> Mutators do the work across a pool, queries read state, and events carry self-contained payloads between pools. Each pool owns its own data and never reaches into another. If a listener has to read back from the sender, the event is incomplete, and the fix goes in the event.</li>
+        <li><strong>Data describes, code decides.</strong> The content format says what a thing <em>is</em> (its shape and when it triggers), never what the system should do with it. That keeps the data from turning into an accidental programming language.</li>
+        <li><strong>Cheap checks first.</strong> Systems narrow by pool and component before running authored conditions, the same two-stage filtering a rules engine uses.</li>
+        <li><strong>Visibility as back-pressure.</strong> ChameleonJS only watches what's on screen, and the engine only emits changes for watched objects. A world with 10,000 entities and 50 in view sends about 50 updates a tick, with no extra optimization pass.</li>
+      </ul>
+      <p>Because every input reaches the engine as one complete event, an AI agent or any other non-human client can drive it through the same surface a player does. That seam is why I think of IgorJS as a general component architecture, with the game as its first client.</p>
+      <figure>
+        <img src="screenshots/portfolio/engine-diagram.svg" alt="Input goes to CephlaCommJS, which sends complete events to IgorJS in a Web Worker; IgorJS sends changes for watched objects to ChameleonJS" loading="lazy">
+        <figcaption>How the three pieces connect.</figcaption>
+      </figure>
+    </article>
+  </section>
+
   <section id="coming-soon">
     <h2>Coming soon</h2>
     <ul>
       <li><strong>MCP server write-up:</strong> how I connected my own project tracker and knowledge graph to AI assistants, including a workaround for MCP behind Cloudflare.</li>
-      <li><strong>Engine write-up:</strong> the architecture behind IgorJS (a game logic engine that runs inside a Web Worker) and ChameleonJS (a display layer).</li>
       <!-- <li><strong>Movie night app:</strong> add when it's live.</li> -->
     </ul>
   </section>
@@ -159,12 +186,7 @@
 
   <section id="contact">
     <h2>Contact</h2>
-    <!-- TODO: fill in your name, email and LinkedIn. A contact form can come later. -->
-    <p>
-      [Your name]
-      · <a href="mailto:[your-email]">[Email]</a>
-      · <a href="[your-linkedin-url]">LinkedIn</a>
-    </p>
+    <p>For contract or freelance work, email me at <a href="mailto:Kremnari@gmail.com">Kremnari@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/kremnari/">LinkedIn</a>.</p>
   </section>
 
   <footer>

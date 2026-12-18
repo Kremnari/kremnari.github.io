@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kremnari · Hardware projects</title>
+  <meta name="description" content="Hands-on builds: a dual-filament 3D printer conversion, a car phone water cooler, WLED accent lighting and a rolling standing workstation.">
+  <link rel="stylesheet" href="Asiach.css">
+  <style>
+    :root {
+      --bg: #2c4c4a;
+      --panel: #24403e;
+      --green: rgb(50, 205, 50);
+      --text: #e4efe9;
+      --muted: #b4c9c1;
+      --line: #3f6663;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { text-align: center; margin-bottom: 2.5rem; }
+    h1 {
+      font-family: Asiach, system-ui, sans-serif;
+      font-weight: normal;
+      color: var(--green);
+      font-size: clamp(2.2rem, 7vw, 3.4rem);
+      letter-spacing: 0.08em;
+      margin: 0 0 0.25rem;
+    }
+    .tagline { color: var(--muted); margin: 0; font-size: 1.1rem; }
+    nav.links { margin-top: 0.9rem; }
+    nav.links a { margin: 0 0.6rem; }
+    h2 {
+      color: var(--green);
+      font-size: 1.35rem;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 0.3rem;
+      margin: 2.75rem 0 1rem;
+    }
+    h3 { color: var(--text); font-size: 1.15rem; margin: 0 0 0.6rem; }
+    a { color: var(--green); }
+    a:hover, a:focus { color: #7ff07f; }
+    article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    article p:last-child, article ul:last-child { margin-bottom: 0; }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.4rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-top: -0.3rem; }
+    figure { margin: 1rem 0 0; }
+    /* Photos keep their own proportions: width and height both auto, capped by the column and a max height. */
+    figure img {
+      display: block;
+      max-width: 100%;
+      max-height: 560px;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+    figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.35rem; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    .pair figure img { max-height: 460px; }
+    @media (max-width: 600px) { .pair { grid-template-columns: 1fr; } }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Kremnari</h1>
+    <p class="tagline">Hardware projects: things I've built, wired and printed.</p>
+    <nav class="links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="https://github.com/Kremnari">GitHub</a>
+      <a href="portfolio.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <p>Alongside software I build physical things: printer upgrades, cooling loops, lighting and furniture. Most of them started with a problem in front of me and whatever parts I had on hand. These are the ones I'm proudest of.</p>
+  </section>
+
+  <section id="highlights">
+    <h2>Highlights</h2>
+
+    <article id="ender2pro">
+      <h3>Dual-filament conversion for an Ender 2 Pro</h3>
+      <p class="meta">August 2023 · firmware, wiring, 3D printing</p>
+      <p>I converted a single-extruder Ender 2 Pro to print with two filaments. I found room for a second dual-gear extruder and fed both filaments through Bowden tubes into a 2-in-1-out hot end.</p>
+      <ul>
+        <li><strong>Version 1:</strong> a physical switch swapped the one stepper driver between the two extruder motors.</li>
+        <li><strong>Version 2:</strong> I recompiled the printer's firmware so the board's debug header works as an output and drives a relay. Switching filaments became a G-code command, so the slicer could script color changes.</li>
+      </ul>
+      <p>In 2023, multi-filament printing on a consumer printer was still mostly a do-it-yourself project. The wiring was messy, but it worked very well.</p>
+      <figure>
+        <img src="screenshots/hardware/ender2pro-dual-filament.jpg" width="1050" height="1400" alt="An Ender 2 Pro 3D printer with a red dual-gear extruder mounted on top of the frame and a second one lower down, each feeding a blue Bowden tube toward the hot end" loading="lazy">
+        <figcaption>The converted printer: a second dual-gear extruder feeding a 2-in-1-out hot end.</figcaption>
+      </figure>
+    </article>
+
+    <article id="phone-cooler">
+      <h3>Water cooler for my phone in the car</h3>
+      <p class="meta">November 2022 · 12 V power, Peltier cooling, improvised parts</p>
+      <p>While I drove for Lyft, my phone overheated from running the driver app while it charged nonstop. So I built a liquid cooling loop for it that runs straight off the car's 12 V supply, with no converter.</p>
+      <ul>
+        <li><strong>Water block:</strong> a sheet of corrugated plastic, with hard plastic straws sealed in at each end as manifolds.</li>
+        <li><strong>Reservoir:</strong> a plastic tub with short pieces of extruded aluminum standing in the coolant as cooling rods.</li>
+        <li><strong>Cooling:</strong> a Peltier between the reservoir and a finned heatsink with a fan.</li>
+        <li><strong>Coolant:</strong> automotive antifreeze, so the loop could stay in the car through winter. That's when it mattered most: with the heater running, the phone got no cooling from the air.</li>
+      </ul>
+      <figure>
+        <img src="screenshots/hardware/phone-cooler-installed.jpg" width="1050" height="1400" alt="Car interior: a phone on a dash mount with pink coolant lines running from behind it down to a clear box in the center console that holds a fan and heatsink" loading="lazy">
+        <figcaption>Installed: the water block sits behind the phone on the dash mount, and the coolant lines run down to the reservoir, Peltier and fan in the center console.</figcaption>
+      </figure>
+      <div class="pair">
+        <figure>
+          <img src="screenshots/hardware/phone-cooler-pump-block.jpg" width="787" height="1400" alt="On a towel: a small pump attached to a clear plastic tub, with tubing running to a flat white water block made of corrugated plastic" loading="lazy">
+          <figcaption>The pump and reservoir, with the corrugated-plastic water block and its straw manifolds.</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/hardware/phone-cooler-reservoir.jpg" width="1400" height="1060" alt="A clear plastic tub turned on its side with aluminum extrusions bolted inside it, and a finned heatsink underneath" loading="lazy">
+          <figcaption>Inside the reservoir: aluminum cooling rods, with the Peltier and finned heatsink underneath.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article id="led-triangles">
+      <h3>LED triangle accent lights</h3>
+      <p class="meta">April 2022 · microcontroller, addressable LEDs, 3D printed parts</p>
+      <p>Room accent lights made from addressable RGB LED strip in aluminum channel, run by WLED on an ESP microcontroller. I designed and 3D printed the brackets that join the extrusions and hold the triangle shape. The edge facing the ceiling uses a denser LED strip, so it washes light up the wall and across the ceiling.</p>
+      <figure>
+        <img src="screenshots/hardware/led-triangle.jpg" width="1400" height="1217" alt="A glowing green triangle of LED light mounted high on a wall in a dark room, lighting up the ceiling above it" loading="lazy">
+        <figcaption>One of the triangles running a solid green effect.</figcaption>
+      </figure>
+    </article>
+
+    <article id="computer-tower">
+      <h3>Rolling standing computer tower</h3>
+      <p class="meta">March 2024 · woodworking, power</p>
+      <p>A wooden tower on casters that holds my PC, a keyboard and mouse shelf, and three monitors on arms, at standing height. It has a built-in UPS, so I can unplug it and roll it to another outlet without shutting the computer down.</p>
+      <p>It was part of a workspace I designed to be rearranged: the tower, the workstation racks and the desk below all roll, so I could work standing up and move between stations.</p>
+      <figure>
+        <img src="screenshots/hardware/computer-tower.jpg" width="933" height="1400" alt="A tall wooden frame on casters holding a PC case at the bottom, a glass keyboard shelf, and three monitors mounted above it" loading="lazy">
+        <figcaption>The tower, with the PC at the bottom and three monitors on arms. (Two screens blurred.)</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <section id="more">
+    <h2>More builds</h2>
+
+    <article id="workstations">
+      <h3>Modular rolling workstations</h3>
+      <p class="meta">June 2023 · woodworking</p>
+      <p>Three workstation racks built from 2x4s and OSB, on casters. The half-octagon shelves keep parts within reach and let the racks nest together, so I could rearrange the workspace for whatever I was working on. The gray tray holding parts is the aluminum side panel from a computer case.</p>
+      <figure>
+        <img src="screenshots/hardware/workstation-rack.jpg" width="837" height="1400" alt="A tall rack built from 2x4 lumber with two half-octagon OSB shelves, on casters; the lower shelf holds a metal tray of electronic parts and tools" loading="lazy">
+        <figcaption>One of the three racks, with a computer side panel as a parts tray.</figcaption>
+      </figure>
+    </article>
+
+    <article id="glass-desk">
+      <h3>Rolling glass desk with a swivel shelf</h3>
+      <p class="meta">November 2023 · design, woodworking</p>
+      <p>I rebuilt a glass desk from parts of two different desks, on a 2x4 base with casters that keeps the frame rigid. The raised shelf made it too wide to fit through a doorway, so I designed the orange swivel columns that let the shelf turn in and narrow the desk.</p>
+      <figure>
+        <img src="screenshots/hardware/glass-desk.jpg" width="1400" height="1245" alt="A glass computer desk with a raised glass shelf on two orange columns, sitting on an X-shaped 2x4 base with orange casters" loading="lazy">
+        <figcaption>The desk on its rolling base, with the orange swivel columns under the raised shelf.</figcaption>
+      </figure>
+    </article>
+
+    <article id="hood-ornament">
+      <h3>Detachable 3D printed hood ornament</h3>
+      <p class="meta">December 2023 · CAD, 3D printing</p>
+      <p>I wanted a hood ornament I could swap to suit the occasion and take off before a car wash. I designed a flat oval base with a bayonet-style twist lock that stays on the hood, held with automotive tape. The base stayed on for two to three years, through at least a dozen brush car washes.</p>
+      <p>The ship and its stand are existing models; I designed the base and changed the stand to lock onto it.</p>
+      <div class="pair">
+        <figure>
+          <img src="screenshots/hardware/hood-ornament.jpg" width="1350" height="1400" alt="A green 3D printed starship model standing on the hood of a dark truck" loading="lazy">
+          <figcaption>The ornament on its twist-lock base.</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/hardware/hood-ornament-base-cad.png" width="428" height="279" alt="CAD model of a flat oval puck with a raised twist-lock connector: two opposing wedge-shaped lugs around a round center boss" loading="lazy">
+          <figcaption>My CAD model of the base: two wedge lugs around a center boss.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills these show</h2>
+    <ul>
+      <li><strong>Embedded and firmware:</strong> WLED on an ESP; recompiling printer firmware to turn a debug header into a G-code-controlled relay output.</li>
+      <li><strong>Electrical:</strong> 12 V automotive power, relay switching, UPS integration.</li>
+      <li><strong>Thermal:</strong> a Peltier cooling loop with a custom water block and reservoir.</li>
+      <li><strong>CAD and 3D printing:</strong> brackets, mounts, a twist-lock connector, printer upgrades.</li>
+      <li><strong>Woodworking:</strong> rolling workstations, a standing computer tower, a rebuilt desk with a custom swivel.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="portfolio.html">Back to my portfolio</a> · <a href="https://github.com/Kremnari">github.com/Kremnari</a>
+  </footer>
+
+</main>
+</body>
+</html>
